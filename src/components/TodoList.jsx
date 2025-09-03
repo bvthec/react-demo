@@ -72,11 +72,11 @@ function Item({
     isSelected,
     onDone,
     onDelete,
-    onSelectItem
+    onSelect
 }) {
     return (
         <tr className={'item' + (isSelected ? ' selected' : '')}>
-            <td onClick={(e) => onSelectItem(e, index)}>
+            <td onClick={(e) => onSelect(e, index)}>
                 {item.text}
             </td>
             <td>
@@ -114,7 +114,7 @@ function List({
                 isSelected={listOfSelectedItems.has(index)}
                 onDone={onMarkDone}
                 onDelete={onDeleteItem}
-                onSelectItem={onSelectItem}
+                onSelect={onSelectItem}
             />
         );
     });
@@ -178,7 +178,7 @@ export default function TodoList({ title, width, height }) {
         setSelectedItems(new Set());
     }
 
-    // List handlers
+    // List component handlers
     function handleItemDeletion(itemIndex) {
         setListOfItems(listOfItems.filter(
             (_, index) => index != itemIndex
